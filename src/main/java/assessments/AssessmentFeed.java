@@ -62,13 +62,6 @@ public final class AssessmentFeed {
     /** Returns "UG" or "MSc". */
     public static String getStudentType(String cid) { return student(cid).type; }
 
-    /** Returns the assessment name keys (PROGRAMMING_TEST, AI_PROJECT, etc.). */
-    public static List<String> getAssessmentTitles(String cid) {
-        List<String> result = new ArrayList<>();
-        for (AssessmentData a : student(cid).assessments) result.add(a.title);
-        return Collections.unmodifiableList(result);
-    }
-
 
     /**
      * Returns one raw result for the named student, assessment and sub-assessment.

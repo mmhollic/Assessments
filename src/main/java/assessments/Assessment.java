@@ -14,4 +14,13 @@ public abstract class Assessment {
         return weight;
     }
     public abstract double getAssessmentMark();
+
+    public abstract boolean isAIPermitted();
+    public abstract void printSubAssessmentMarks();
+
+    public void printReport(){
+        System.out.printf("  %s: %.2f%%%n", getName(), getAssessmentMark());
+        printSubAssessmentMarks();
+    }
+
 }

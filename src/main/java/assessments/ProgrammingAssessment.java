@@ -12,7 +12,19 @@ public class ProgrammingAssessment extends Assessment {
 
     @Override
     public double getAssessmentMark() {
-        return (explainedSuccessfully==1.0)?programMark:40;
+        return (explainedSuccessfully==1.0)?programMark:Math.min(programMark,40);
+    }
+
+
+    @Override
+    public boolean isAIPermitted(){
+        return false;
+    }
+
+    @Override
+    public void printSubAssessmentMarks(){
+        System.out.printf("    %s: %.2f%%%n", AssessmentFeed.PROGRAM_MARK, programMark);
+        System.out.printf("    %s: %s%n", AssessmentFeed.EXPLAINED_SUCCESSFULLY, explainedSuccessfully == 1.0 ? "Yes (1)" : "No (0)");
     }
 
 }
